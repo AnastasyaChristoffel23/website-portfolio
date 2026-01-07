@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pribadi | Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0f172a; color: white; }
+        header { background: linear-gradient(90deg,#1e3a8a,#2563eb); padding: 30px; text-align: center; }
+        header h1 { font-size: 2.5em; }
+        nav { display: flex; justify-content: center; background: #020617; }
+        nav a { color: white; padding: 15px 25px; text-decoration: none; transition: 0.3s; }
+        nav a:hover { background: #2563eb; }
+        section { padding: 60px 10%; }
+        .hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .hero-text { max-width: 500px; }
+        .hero-text h2 { font-size: 2em; margin-bottom: 10px; }
+        .hero-text p { margin-bottom: 20px; }
+        .btn { padding: 12px 25px; background: #2563eb; border: none; color: white; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #1e40af; }
+        .card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .card { background: #020617; padding: 20px; border-radius: 10px; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 0 15px #2563eb; }
+        footer { background: #020617; text-align: center; padding: 20px; margin-top: 50px; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none; }
+        .fade { opacity: 0; transform: translateY(30px); transition: 1s; }
+        .fade.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Website Pribadi Saya</h1>
+    <p>Selamat Datang di Portfolio Saya</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">Tentang</a>
+    <a href="#skills">Keahlian</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#contact">Kontak</a>
+</nav>
+
+<section id="home" class="hero fade">
+    <div class="hero-text">
+        <h2>Halo, Saya Mahasiswa Informatika</h2>
+        <p>Saya sedang belajar pemrograman, web development, dan teknologi informasi. Website ini saya buat dengan HTML, CSS, dan JavaScript.</p>
+        <button class="btn" onclick="alert('Terima kasih sudah mengunjungi website saya!')">Klik Saya</button>
+    </div>
+</section>
+
+<section id="about" class="fade">
+    <h2>Tentang Saya</h2>
+    <p>Saya adalah mahasiswa yang tertarik pada dunia teknologi, pemrograman, dan pengembangan aplikasi. Saya suka belajar hal baru dan membuat project kreatif.</p>
+</section>
+
+<section id="skills" class="fade">
+    <h2>Keahlian</h2>
+    <div class="card-container">
+        <div class="card">HTML & CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">Java Programming</div>
+        <div class="card">Database MySQL</div>
+        <div class="card">Networking</div>
+        <div class="card">Data Structure</div>
+    </div>
+</section>
+
+<section id="gallery" class="fade">
+    <h2>Galeri Project</h2>
+    <div class="card-container">
+        <div class="card">Project 1</div>
+        <div class="card">Project 2</div>
+        <div class="card">Project 3</div>
+    </div>
+</section>
+
+<section id="contact" class="fade">
+    <h2>Kontak Saya</h2>
+    <form onsubmit="kirimPesan(event)">
+        <input type="text" id="nama" placeholder="Nama" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="pesan" rows="5" placeholder="Pesan" required></textarea>
+        <button type="submit" class="btn">Kirim</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Website Pribadi | Dibuat dengan ❤</p>
+</footer>
+
+<script>
+    function kirimPesan(e) {
+        e.preventDefault();
+        let nama = document.getElementById('nama').value;
+        alert('Terima kasih ' + nama + ', pesan Anda sudah terkirim!');
+    }
+
+    const faders = document.querySelectorAll('.fade');
+    const appearOptions = { threshold: 0.3 };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+
+    faders.forEach(fade => {
+        appearOnScroll.observe(fade);
+    });
+</script>
+
+</body>
+</html>
